@@ -282,6 +282,8 @@ library(readr)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
+library(RColorBrewer)
+library(patchwork)
 ```
 
 
@@ -324,12 +326,22 @@ long$taxon <- ifelse(long$taxon %in% top10, long$taxon, "Other")
 long$site <- substr(long$sample, 1, 5)
 
 # 7. Plot
-ggplot(long, aes(x = sample, y = percent, fill = taxon)) +
-  geom_col() +
+taxon_plot <- ggplot(data = long) +
+  aes(x = sample, y = percent, fill = taxon) +
   facet_wrap(~ site, scales = "free_x") +
-  labs(x = "Sample", y = "Percent of reads", fill = "Group") +
-  theme_bw() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+   labs(x = "Sample Site", y = "Percent of Reads") +
+  scale_y_continuous(expand = c(0,0)) +
+    theme(strip.background = element_rect(fill = NA, color = NA),
+                panel.background = element_rect(fill = NA, color = NA),
+                panel.grid.major = element_blank(),
+                panel.grid.minor = element_blank()) +
+  theme(legend.position = "none") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  geom_col() 
+taxon_plot
+
+ggsave(filename = "taxon_plot.png", plot = taxon_plot)
+
 
 ```
 
@@ -349,12 +361,6 @@ qiime tools export \
   
 ```
 
-
-```{r}
-library(readr)
-library(dplyr)
-library(tidyr)
-```
 
 
 
@@ -390,6 +396,8 @@ taxonomy
 ```
 
 
+
+
 ```{r}
 
 taxa_clean <- taxonomy %>%
@@ -413,12 +421,32 @@ taxa_clean2
 
 ```{r}
 
-kingdom_summary <- taxa_clean2 %>%
+kingdom_summary2 <- taxa_clean %>%
   count(Kingdom, sort = TRUE)
 
 kingdom_summary
 
+write.csv(kingdom_summary, file = "kingdom_summary.csv", row.names = FALSE)
+
+
 ```
+
+
+
+# Summary Table for Phylum
+
+```{r}
+
+phylum_summary <- taxa_clean %>%
+  count(Phylum, sort = TRUE)
+
+phylum_summary
+
+write.csv(phylum_summary, file = "phylum_summary.csv", row.names = FALSE)
+
+```
+
+
 
 
 
@@ -426,7 +454,7 @@ kingdom_summary
 
 ```{r}
 
-genus_summary <- taxa_clean2 %>%
+genus_summary <- taxa_clean %>%
   count(Genus, sort = TRUE)
 
 genus_summary
@@ -448,8 +476,46 @@ family_summary
 
 
 
+# Plots of each taxa  
+
+```{r}
+
+king <- ggplot(data = kingdom_summary) +
+  aes(x = Kingdom, y = n, fill = Kingdom) +
+  labs(x = "Kingdom",
+       y = "Number of Reads",
+       tag = "A") +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_brewer(type = "qual", palette = "Set2", direction = 1) +
+  theme_classic() +
+  theme(legend.position = "none") +
+  geom_col()
+king
 
 
+palette_colors <- list(
+  brewer.pal(8, "Set2"),
+  brewer.pal(12, "Set3"))
+
+phylum <- ggplot(data = phylum_summary) +
+  aes(x = Phylum, y = n, fill = Phylum) +
+  labs(x = "Phylum",
+       y = "Number of Reads",
+       tag = "B") +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_discrete() +
+  theme_classic() +
+  theme(legend.position = "none") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  geom_col()
+phylum
+
+patch_taxa <- king / phylum
+patch_taxa
+
+ggsave(filename = "Taxa_plot.png", plot = patch_taxa)
+
+```
 
 
 
