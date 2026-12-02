@@ -287,7 +287,6 @@ qiime tools export \
   --input-path V9-taxonomy.qza \
   --output-path taxonomy_export
   
-  
 ```
 
 
@@ -340,6 +339,11 @@ taxa_clean <- taxonomy %>%
   ))
 
 taxa_clean
+
+taxa_clean2 <- taxa_clean %>% 
+  select(-`Feature ID`) %>% 
+  drop_na()
+taxa_clean2
 
 ```
 

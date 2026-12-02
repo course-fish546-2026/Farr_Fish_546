@@ -400,15 +400,46 @@ taxa_clean <- taxonomy %>%
 
 taxa_clean
 
+taxa_clean2 <- taxa_clean %>% 
+  select(-`Feature ID`) %>% 
+  drop_na()
+taxa_clean2
+
 ```
 
 
 
-# Summary Table 
+# Summary Table for Kingdom
 
 ```{r}
 
-family_summary <- taxa_clean %>%
+kingdom_summary <- taxa_clean2 %>%
+  count(Kingdom, sort = TRUE)
+
+kingdom_summary
+
+```
+
+
+
+# Summary Table for Genus
+
+```{r}
+
+genus_summary <- taxa_clean2 %>%
+  count(Genus, sort = TRUE)
+
+genus_summary
+
+```
+
+
+
+# Summary Table for Family
+
+```{r}
+
+family_summary <- taxa_clean2 %>%
   count(Family, sort = TRUE)
 
 family_summary
