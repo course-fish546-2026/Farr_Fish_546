@@ -428,7 +428,7 @@ kingdom_summary <- taxa_clean %>%
 
 kingdom_summary
 
-write.csv(kingdom_summary, file = "kingdom_summary.csv", row.names = FALSE)
+write.csv(kingdom_summary, file = "/home/shared/8TB_HDD_03/abigaylf/GitHub/Farr_Fish_546/output/summary_outputs/kingdom_summary.csv", row.names = FALSE)
 
 
 ```
@@ -444,7 +444,7 @@ phylum_summary <- taxa_clean %>%
 
 phylum_summary
 
-write.csv(phylum_summary, file = "phylum_summary.csv", row.names = FALSE)
+write.csv(phylum_summary, file = "/home/shared/8TB_HDD_03/abigaylf/GitHub/Farr_Fish_546/output/summary_outputs/phylum_summary.csv", row.names = FALSE)
 
 ```
 
