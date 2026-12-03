@@ -1,0 +1,139 @@
+---
+title: "Week 09 — Project Synthesis"
+author: "Abby Farr"
+date: 3 December 2026  
+---
+
+```{=html}
+<!--
+Before you push, check:
+  [ ] this .qmd AND its rendered .html are both committed
+  [ ] rendered from a clean session (Session > Restart R, then Render)
+  [ ] paths are relative, not absolute: from notebooks/, use ../ (e.g. ../output/weekNN/)
+  [ ] tables and figures are saved under output/weekNN/, not only printed here
+  [ ] nothing under data/raw/ is committed
+  [ ] software, platform, and container/environment are named
+  [ ] the commit link is posted as a comment on your Project Proposal issue
+Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entry-rubric
+-->
+```
+
+## 1. This week's analysis
+
+1.  Write your main project claim in one sentence.
+
+> When looking at taxa across sites the distribution of taxa seems to be relatively similar. While there are some outliers the distributions seems to be similar.
+
+2.  Select the figure or table that best supports it. Regenerate it from code and save it to output/.
+
+
+```{r}
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(RColorBrewer)
+library(patchwork)
+```
+
+
+
+
+```{r}
+
+
+# 1. skip the first comment line
+counts <- read_tsv("../output/eDNA_mapping/V9-table-level5.tsv", skip = 1) # 1. skip the first comment line
+```
+
+
+```{r make barplot}
+
+names(counts)[1] <- "taxon"
+
+# 2. Shorten each name to its last named level
+#    "d__Eukaryota;sgr__Obazoa;dv__Opisthokonta;dvs__Metazoa;c__Arthropoda" -> "Arthropoda"
+counts$taxon <- gsub(";__", "", counts$taxon)        # drop empty levels
+counts$taxon <- sub(".*;", "", counts$taxon)         # keep the last level
+counts$taxon <- sub("^[a-z]+__", "", counts$taxon)   # drop the "c__" prefix
+
+# 3. Make it "long": one row per sample per taxon
+long <- counts %>%
+  pivot_longer(-taxon, names_to = "sample", values_to = "reads")
+
+
+# 4. Turn read counts into percent of each sample's reads
+long <- long %>%
+  group_by(sample) %>%
+  filter(sum(reads) > 0) %>%          # drop samples with zero reads
+  mutate(percent = 100 * reads / sum(reads)) %>%
+  ungroup()
+
+# 5. Keep the 10 most common groups; lump the rest into "Other"
+top10 <- long %>%
+  group_by(taxon) %>%
+  summarise(total = sum(percent, na.rm = TRUE)) %>%
+  slice_max(total, n = 10, with_ties = FALSE) %>%
+  pull(taxon)
+
+long$taxon <- ifelse(long$taxon %in% top10, long$taxon, "Other")
+
+# 6. Add the site, taken from the sample name ("Site1a_S83" -> "Site1")
+long$site <- substr(long$sample, 1, 5)
+
+
+# 7. Plot
+taxon_plot <- ggplot(data = long) +
+  aes(x = sample, y = percent, fill = taxon) +
+  facet_wrap(~ site, scales = "free_x") +
+   labs(x = "Sample Site", y = "Percent of Reads") +
+  scale_y_continuous(expand = c(0,0)) +
+  scale_fill_brewer(type = "qual", palette = "Set3", direction = 1) +
+    theme(strip.background = element_rect(fill = NA, color = NA),
+                panel.background = element_rect(fill = NA, color = NA),
+                panel.grid.major = element_blank(),
+                panel.grid.minor = element_blank()) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  geom_col() 
+taxon_plot
+
+ggsave(filename = "taxon_plot.png", plot = taxon_plot, path = "/home/shared/8TB_HDD_03/abigaylf/GitHub/Farr_Fish_546/output/summary_outputs")
+
+```
+
+
+3.  Write a caption that explains the evidence without overstating it.
+
+> Site 5 has a higher proportion of Annelida and Arthropoda that Site 1 and Site 1 has a higher proportion of "Other" than Site 5 which could indicate a higher species diversity. 
+
+4.  Write a limitations paragraph that would make a skeptical reader trust you more.
+
+> Some limiations with this data is that I do not know how the samples were collected and how long it took before they were sequenced. That being said, I went through and removed any reads that were of poor quality so the data I have now is only from reads of good quality.  
+
+## 2. Reflection questions
+
+1.  What is the main biological claim your project can support right now?
+
+> When looking at taxa across sites the distribution of taxa seems to be relatively similar. While there are some outliers the distributions seems to be similar.
+
+2.  What evidence would make that claim stronger?
+
+> This claim cound be made stronger by looking at how far apart these sites are and seeing if there are any reasons for the the differences that are being seen. 
+
+3.  What is the most important limitation or caveat?
+
+> The most important caveat is that decisions I made during the cleaning process were ones that I felt fit the data but other decisions could have been made that could lead to slightly different results. 
+
+## 3. Project progress
+
+> I have made every figure and table I plan on presenting
+
+## 4. Where I'm stuck
+
+> None
+
+## 5. Next week
+
+> next week i plan on having the final html done and ready for presenting
+
+-   
