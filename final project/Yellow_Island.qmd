@@ -1,6 +1,8 @@
 ---
 title: "Yellow Island eDNA Final"
 editor: visual
+execute: 
+  eval: false
 ---
 
 ## eDNA Analysis of Yellow Island
@@ -15,7 +17,7 @@ Yellow Island in San Juan County, Washington (Figure 1) is a nature conservancy 
 
 DNA is shed by every organism in their environment, what's left behind is eDNA. This is a useful tool because we can take a sample of water, filter it, extract the DNA, and run metabarcoding analysis to see community composition in that environment. Knowing what taxa are most commonly found will help reserve managers preserve biodiversity, maintain a pristine environment, and understand community dynamics. 
 
-![](images/yellow_island_map.png)
+![](images/yellow_island_map-01.png)
 
 Figure 1: Map of Yellow Island, Washington
 
