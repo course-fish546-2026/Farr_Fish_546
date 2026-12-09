@@ -26,15 +26,15 @@ Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entr
 
 1. What is the strongest result from your project?
 
->
+> When looking at taxa across sites the distribution of taxa seems to be relatively similar. While there are some outliers the distributions seems to be similar.
 
 2. What would you do next with four more weeks?
 
->
+> With four more weeks it would be interesting to make a map with all of the sample sites to get a visual of the community composition at each site.
 
 3. Which part of your workflow is most reproducible, and which is least?
 
->
+> The most reproducible part of my workflow is how I worked trhough QIIME2 and the steps that went into that process. The least reproducible part might be how I generated the tables, it is less annotated than the rest of the code.
 
 ## 3. Project progress
 
