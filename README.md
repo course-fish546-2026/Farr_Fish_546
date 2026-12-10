@@ -28,10 +28,8 @@ By Week 10 I will have a table of different species present in the samples and h
 
 <Where the raw data live, how they were named, and where the checksums are.>
 
+## Final Compendium
 
-## Tutorial 2 — Raven ✅
-Logged into Raven RStudio Server and cloned my repo.
-Output pushed from Raven: https://github.com/course-fish546-2026/<your-repo>/blob/main/output/hello-raven.png
-
+https://htmlpreview.github.io/?https://raw.githubusercontent.com/course-fish546-2026/Farr_Fish_546/refs/heads/main/final%20project/Yellow_Island_SR.html
 
 

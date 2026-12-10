@@ -95,7 +95,7 @@ Figure 2: Plot A is the number of reads across the Kingdom taxa and plot B is th
 
 Although there is a wide range of species diversity on Yellow Island, I found that across sights there was not a lot of variation in species diversity. When looking at the top 10 species at each site, community compositions have very similar compositions (Figure 3). While, for the  most part, the compositions are very similar it does seem that there are higher proportions of Arthropoda in site 5 when compared to site 1 (Figure 2). There are three sites that vary drastically from each other. The first site is site 1ee_S142 which is 100% Gammaproteobacteria, the second site is site5g_S97 which is 100% Annelida, and the final site is site5w_S128 which is 100% Mediophyceae (Figure 3).
 
-![](images/taxon_plot.png)
+![](images/updated_taxonomy.png)
 
 Figure 3: Bar plot of the percent of reads across site 1 and site 5. The bar plot is on the top 10 species in the data set, all others are assigned as "Other". Each sample is its own bar.
 
