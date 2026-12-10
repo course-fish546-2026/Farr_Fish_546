@@ -22,7 +22,7 @@ By Week 10 I will have a table of different species present in the samples and h
 
 ## Reproducing
 
-<Fill in at the end: platforms used, software and container versions, how to rerun the final figure from raw input.>
+All code was run on R through Raven and can be found in the code folder and the file is called 03-eDNA_mapping.qmd
 
 ## Data availability
 
